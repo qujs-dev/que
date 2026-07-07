@@ -1,5 +1,5 @@
 ﻿/*!
-* Que v1.0
+* Que v1.0.1
 * Universal click handler via data-attributes 
  * 
  * @author Serge Galich <gaserge@mail.ru>
@@ -9,15 +9,15 @@
  * 
  * @requires Qu
  */
-(function(global) {
+(function (window, document) {
     'use strict';
     const LIB_NAME = 'Que';
     const ATTR = 'data-que-';
     const SEL = ATTR.slice(0, -1);
     const LEN = ATTR.length;
 
-    if (global.Qu && global.Qu[LIB_NAME]) {
-        global.Qu.debug(`⚠️ [${LIB_NAME}] Already registered`);
+    if (window.Qu && window.Qu[LIB_NAME]) {
+        window.Qu.debug(`⚠️ [${LIB_NAME}] Already registered`);
         return;
     }
 
@@ -26,7 +26,7 @@
     const Module = {
         name: LIB_NAME,
         _initOnce: false,
-        _debug: false, // по умолчанию true
+        _debug: false,
         _actions: {},
 
         _config: {},
@@ -257,11 +257,11 @@
         }
     };
 
-    if (global.Qu) {
-        global.Qu.lib(LIB_NAME, Module);
+    if (window.Qu) {
+        window.Qu.lib(LIB_NAME, Module);
     } else {
-        global._QuLibs = global._QuLibs || [];
-        global._QuLibs.push({ name: LIB_NAME, instance: Module });
+        window._QuLibs = window._QuLibs || [];
+        window._QuLibs.push({ name: LIB_NAME, instance: Module });
     }
 
-})(typeof window !== 'undefined' ? window : global);
+})(window, document);
