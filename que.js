@@ -1,4 +1,4 @@
-﻿/*!
+/*!
 * Que v1.0.1
 * Universal click handler via data-attributes 
  * 
